@@ -1,1 +1,164 @@
-SmartelimuTz jifunze fanya mazoezi na ongeza maalifa
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#075e36">
+<title>SmartElimuTZ — Elimu bora kwa kila Mtanzania</title>
+<style>
+:root{--green:#087443;--dark:#064c30;--gold:#f4b942;--bg:#f3f7f4;--ink:#173126;--muted:#61736a;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(135deg,#064c30,#0b8750);color:#fff;padding:26px 16px 22px}
+.top{max-width:980px;margin:auto}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:48px;height:48px;border-radius:14px;background:#ffffff20;display:grid;place-items:center;font-size:27px}
+h1{font-size:clamp(23px,5vw,34px);margin:0}
+header p{margin:7px 0 0;color:#e2f4e9}
+nav{max-width:980px;margin:0 auto;display:flex;gap:8px;overflow:auto;padding:12px 12px 0}
+nav button{white-space:nowrap;background:#ffffff18;color:#fff;border:1px solid #ffffff35;padding:10px 14px;border-radius:999px}
+nav button.active{background:#fff;color:var(--dark)}
+main{max-width:980px;margin:18px auto;padding:0 14px 32px}
+.hero{background:#fff;border-radius:18px;padding:20px;box-shadow:0 5px 20px #1231;margin-bottom:16px}
+.hero h2{margin:0 0 7px;color:var(--dark)}
+.hero p{margin:0;color:var(--muted);line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{background:#fff;border-radius:16px;padding:18px;box-shadow:0 3px 14px #1231}
+.card h3{margin:0 0 12px;color:var(--dark)}
+label{display:block;font-weight:650;margin:12px 0 6px}
+select,input{width:100%;padding:12px;border:1px solid #cbd8d0;border-radius:10px;background:#fff;color:var(--ink);font-size:16px}
+button,.btn{cursor:pointer;border:0;border-radius:10px;padding:12px 15px;font-size:15px;font-weight:700;background:var(--green);color:#fff}
+button:focus,select:focus,input:focus{outline:3px solid #f4b94288;outline-offset:2px}
+button.secondary{background:#e8f3ec;color:var(--dark)}
+button.gold{background:var(--gold);color:#382800}
+button:disabled{opacity:.5;cursor:not-allowed}
+.full{width:100%;margin-top:12px}
+.hidden{display:none!important}
+.notice{background:#fff8e7;border-left:4px solid var(--gold);padding:12px;border-radius:8px;color:#614b18;line-height:1.5}
+.lesson{line-height:1.75}
+.lesson h4{margin-bottom:5px;color:var(--dark)}
+.pill{display:inline-block;background:#e8f3ec;color:var(--dark);padding:5px 9px;border-radius:99px;font-size:12px;font-weight:700}
+.option{display:block;width:100%;text-align:left;margin:8px 0;background:#f1f6f2;color:var(--ink);border:1px solid #d8e5dc}
+.option.selected{border:2px solid var(--green);background:#e4f4e9}
+.feedback{padding:10px;border-radius:9px;margin-top:10px;font-weight:650}
+.good{background:#e3f6e8;color:#12612e}.bad{background:#fff0e9;color:#8a341c}
+.stat{font-size:28px;font-weight:800;color:var(--green)}
+footer{text-align:center;color:var(--muted);padding:20px;font-size:13px}
+.small{font-size:13px;color:var(--muted);line-height:1.55}
+@media(min-width:700px){header{padding-top:34px}main{margin-top:24px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top">
+  <div class="brand"><div class="logo">📚</div><div><h1>SmartElimuTZ</h1><p>Elimu bora kwa kila Mtanzania</p></div></div>
+ </div>
+ <nav aria-label="Menyu">
+  <button class="active" data-tab="home">Nyumbani</button>
+  <button data-tab="learn">Masomo</button>
+  <button data-tab="quiz">Mitihani</button>
+  <button data-tab="about">Kuhusu</button>
+ </nav>
+</header>
+<main>
+<section id="home" class="tab">
+ <div class="hero">
+  <h2>Karibu kwenye SmartElimuTZ! 🇹🇿</h2>
+  <p>Jifunze kwa Kiswahili na Kiingereza, soma mada za msingi, kisha jaribu maarifa yako kwa maswali ya mazoezi.</p>
+ </div>
+ <div class="grid">
+  <div class="card"><h3>📘 Masomo</h3><p>Chagua kiwango, darasa na somo ili kuona somo la mfano.</p><button class="full" onclick="openTab('learn')">Fungua masomo</button></div>
+  <div class="card"><h3>📝 Mazoezi</h3><p>Jibu maswali ya mfano na uone alama zako.</p><button class="full" onclick="openTab('quiz')">Anza mazoezi</button></div>
+  <div class="card"><h3>🏆 Maendeleo</h3><div class="stat" id="homeScore">0</div><p class="small">Alama ulizopata katika jaribio hili kwenye kifaa hiki.</p></div>
+ </div>
+ <p class="notice" style="margin-top:15px">Hili ni toleo la mwanzo la kujifunzia. Masomo na maswali yaliyopo ni mifano; hakikisha unalinganisha na muhtasari rasmi wa shule yako.</p>
+</section>
+
+<section id="learn" class="tab hidden">
+ <div class="card">
+  <h3>📖 Chagua somo</h3>
+  <div class="grid">
+   <div><label for="level">Kiwango</label><select id="level"><option value="msingi">Shule ya msingi</option><option value="sekondari">Shule ya sekondari</option></select></div>
+   <div><label for="grade">Darasa / Kidato</label><select id="grade"></select></div>
+   <div><label for="subject">Somo</label><select id="subject">
+    <option>Hisabati</option><option>Kiswahili</option><option>English</option><option>Sayansi</option><option>Maarifa ya Jamii</option>
+   </select></div>
+  </div>
+  <button class="full" onclick="showLesson()">Onyesha somo</button>
+ </div>
+ <div class="card lesson" id="lessonBox" style="margin-top:14px">
+  <span class="pill">SOMO LA MFANO</span><h3>Karibu kujifunza</h3><p>Chagua kiwango, darasa na somo, kisha bonyeza “Onyesha somo”.</p>
+ </div>
+</section>
+
+<section id="quiz" class="tab hidden">
+ <div class="card">
+  <h3>📝 Jaribio la mazoezi</h3>
+  <p class="small">Maswali ya mfano ya masomo mbalimbali. Chagua jibu moja kwa kila swali.</p>
+  <div id="quizArea"><p>Bonyeza kitufe kuanza jaribio.</p><button onclick="startQuiz()">Anza jaribio</button></div>
+ </div>
+</section>
+
+<section id="about" class="tab hidden">
+ <div class="card">
+  <h3>ℹ️ Kuhusu SmartElimuTZ</h3>
+  <p>SmartElimuTZ inalenga kusaidia wanafunzi wa Tanzania kupata nyenzo za kujifunzia na kufanya mazoezi.</p>
+  <p><b>Katika toleo hili:</b></p>
+  <ul><li>Uchaguzi wa kiwango na darasa.</li><li>Mifano ya masomo.</li><li>Jaribio la maswali na alama.</li></ul>
+  <p class="notice">Tovuti hii bado haina akaunti za wanafunzi, huduma ya AI, mfumo wa malipo, au hifadhidata ya mtandaoni. Usitume taarifa binafsi au nywila hapa.</p>
+ </div>
+</section>
+</main>
+<footer>SmartElimuTZ © 2026 · Jifunze leo, jenga kesho.</footer>
+
+<script>
+const level=document.getElementById('level'),grade=document.getElementById('grade');
+function fillGrades(){
+ const n=level.value==='msingi'?7:6;grade.innerHTML='';
+ for(let i=1;i<=n;i++){const o=document.createElement('option');o.value=i;o.textContent=level.value==='msingi'?'Darasa la '+i:'Kidato cha '+i;grade.appendChild(o)}
+}
+level.addEventListener('change',fillGrades);fillGrades();
+function openTab(id){
+ document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('hidden',x.id!==id));
+ document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>openTab(b.dataset.tab)));
+const lessons={
+ 'Hisabati':`<h4>Hesabu za kujumlisha</h4><p>Kujumlisha ni kuunganisha idadi mbili au zaidi ili kupata jumla.</p><p><b>Mfano:</b> 5 + 3 = 8. Ukiwa na machungwa 5 na ukaongezewa 3, jumla ni machungwa 8.</p><p><b>Zoezi:</b> Jaribu kujumlisha 4 + 6.</p>`,
+ 'Kiswahili':`<h4>Nomino</h4><p>Nomino ni neno linalotaja mtu, kitu, mahali au hali.</p><p><b>Mifano:</b> mtoto, kitabu, shule na furaha.</p><p><b>Zoezi:</b> Katika sentensi “Asha anasoma kitabu”, nomino ni Asha na kitabu.</p>`,
+ 'English':`<h4>Greetings</h4><p>Greetings are words we use when meeting people.</p><p><b>Examples:</b> “Good morning” means “Habari za asubuhi”. “Good afternoon” means “Habari za mchana”.</p><p><b>Practice:</b> What does “Good morning” mean?</p>`,
+ 'Sayansi':`<h4>Mahitaji ya mimea</h4><p>Mmea huhitaji maji, hewa, mwanga wa jua na virutubisho kutoka kwenye udongo ili ukue vizuri.</p><p><b>Zoezi:</b> Taja mahitaji mawili ya mmea.</p>`,
+ 'Maarifa ya Jamii':`<h4>Jamii</h4><p>Jamii ni kundi la watu wanaoishi pamoja na kushirikiana katika shughuli mbalimbali.</p><p><b>Mifano:</b> Familia, shule na kijiji ni sehemu za maisha ya kijamii.</p>`
+};
+function showLesson(){
+ const s=document.getElementById('subject').value,g=grade.options[grade.selectedIndex].text;
+ document.getElementById('lessonBox').innerHTML=`<span class="pill">SOMO LA MFANO</span><h3>${s} — ${g}</h3>${lessons[s]}`;
+}
+const questions=[
+ {q:'5 + 3 = ?',a:['6','8','9'],c:1},
+ {q:'Neno “mtoto” ni aina gani ya neno?',a:['Nomino','Kitenzi','Kivumishi'],c:0},
+ {q:'“Good morning” maana yake ni nini?',a:['Usiku mwema','Habari za asubuhi','Kwaheri'],c:1},
+ {q:'Ni kipi kinachosaidia mimea kukua?',a:['Maji na mwanga wa jua','Plastiki','Moshi'],c:0},
+ {q:'Nomino hutaja nini?',a:['Kitendo pekee','Mtu, kitu, mahali au hali','Rangi pekee'],c:1}
+];
+let qi=0,score=0,answered=false;
+function startQuiz(){qi=0;score=0;renderQuestion()}
+function renderQuestion(){
+ const area=document.getElementById('quizArea');answered=false;
+ if(qi>=questions.length){area.innerHTML=`<h3>Jaribio limekamilika!</h3><p>Umepata <b>${score} kati ya ${questions.length}</b>.</p><button onclick="startQuiz()">Rudia jaribio</button>`;document.getElementById('homeScore').textContent=score+'/'+questions.length;return}
+ const q=questions[qi];
+ area.innerHTML=`<span class="pill">Swali ${qi+1} kati ya ${questions.length}</span><h3>${q.q}</h3><div id="choices"></div><div id="feedback" aria-live="polite"></div><button id="next" class="full" disabled onclick="nextQuestion()">Swali linalofuata</button>`;
+ const choices=document.getElementById('choices');
+ q.a.forEach((a,i)=>{const b=document.createElement('button');b.className='option';b.textContent=a;b.onclick=()=>chooseAnswer(i,b);choices.appendChild(b)});
+}
+function chooseAnswer(i,button){
+ if(answered)return;answered=true;const q=questions[qi],ok=i===q.c;if(ok)score++;
+ document.querySelectorAll('.option').forEach((b,j)=>{b.disabled=true;if(j===q.c)b.classList.add('selected')});
+ document.getElementById('feedback').innerHTML=`<div class="feedback ${ok?'good':'bad'}">${ok?'Sahihi! Hongera.':'Bado. Jibu sahihi ni: '+q.a[q.c]}</div>`;
+ document.getElementById('next').disabled=false;
+}
+function nextQuestion(){qi++;renderQuestion()}
+</script>
+</body>
+</html>
